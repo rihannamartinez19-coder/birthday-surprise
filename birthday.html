@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>You've Been Tricked 🎉</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#ffe9f3);
+  font-family:Arial;
+  overflow:hidden;
+}
+
+/* Envelope */
+.envelope{
+  width:280px;
+  height:180px;
+  background:#ff8fab;
+  position:relative;
+  border-radius:8px;
+  cursor:pointer;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  transition:0.4s ease;
+}
+
+.flap{
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-bottom:90px solid #ff5c8a;
+  top:0;
+}
+
+/* Message Card */
+.card{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:320px;
+  background:white;
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  text-align:center;
+  transition:0.5s ease;
+}
+
+.card.show{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.typing{
+  border-right:2px solid pink;
+  display:inline-block;
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  to{ transform:translateY(-110vh); opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+</div>
+
+<div class="card" id="card">
+  <div class="typing" id="typingText"></div>
+</div>
+
+<script>
+
+const message = `🎉 HAPPY BIRTHDAY BROTHER SHADOW! 🎉
+
+You thought this was suspicious...
+
+But it's just a surprise!
+Wishing you happiness,
+success, and I hope your day is filled with love,
+laughter and sweet surprises 💖
+
+This was the surprise I have been hiding.
+I really made some effort editing this,
+and I hope you truly like it.
+You are The Best Brother I have received,
+Thank you for always being there for me
+and supporting me.
+
+May you succeed in life,
+stay healthy, and always
+take care of yourself
+I Love you Brother Shadow enjoy
+your day. 🎂💖`;
+
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+const typingText = document.getElementById("typingText");
+
+envelope.addEventListener("click", function(){
+  envelope.style.display="none";
+  card.classList.add("show");
+  typeMessage();
+  createHearts();
+  createConfetti();
+});
+
+function typeMessage(){
+  let i=0;
+  const speed=35;
+
+  function typing(){
+    if(i<message.length){
+      typingText.innerHTML+=message.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+function createHearts(){
+  for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+
+function createConfetti(){
+  for(let i=0;i<30;i++){
+    let conf=document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.backgroundColor=
+      "hsl("+Math.random()*360+",100%,75%)";
+    conf.style.animationDuration=
+      (Math.random()*3+2)+"s";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+
+</script>
+
+</body>
+</html>
